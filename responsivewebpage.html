@@ -3,9 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Responsive webpage</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; color: #172033; }
+        header, footer { padding: 1.5rem; background: #1e3a8a; color: white; }
+        main { width: min(100% - 2rem, 70rem); margin: 2rem auto; }
+        .cards { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        .card { padding: 1.25rem; border-radius: 0.5rem; background: #eff6ff; }
+
+        @media (min-width: 40rem) {
+            .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (min-width: 64rem) {
+            .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+    </style>
 </head>
 <body>
-    
+    <header>
+        <h1>Responsive webpage</h1>
+        <p>The layout adjusts to the available screen width.</p>
+    </header>
+    <main>
+        <section class="cards" aria-label="Topics">
+            <article class="card"><h2>Mobile</h2><p>Cards stack in one column on narrow screens.</p></article>
+            <article class="card"><h2>Tablet</h2><p>Cards use two columns on medium screens.</p></article>
+            <article class="card"><h2>Desktop</h2><p>Cards use three columns on wide screens.</p></article>
+        </section>
+    </main>
+    <footer><p>Resize the browser window to see the layout change.</p></footer>
 </body>
 </html>

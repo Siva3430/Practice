@@ -3,9 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CSS vh units</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; }
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            place-content: center;
+            padding: 2rem;
+            text-align: center;
+            background: #e0e7ff;
+        }
+    </style>
 </head>
 <body>
-    
+    <main class="hero">
+        <h1>CSS vh units</h1>
+        <p><code>1vh</code> is one percent of the viewport height. This section is at least <code>100vh</code> tall.</p>
+    </main>
 </body>
 </html>

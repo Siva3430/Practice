@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript variables</title>
+</head>
+<body>
+    <main>
+        <h1>JavaScript variables</h1>
+        <p><code>var</code> can be redeclared, <code>let</code> can be reassigned, and <code>const</code> cannot be reassigned.</p>
+        <pre id="output"></pre>
+    </main>
+    <script>
+        var course = "Web Development";
+        let score = 80;
+        score = 95;
+        const studentName = "Ravi";
+
+        document.getElementById("output").textContent =
+            "Course: " + course + "\nScore: " + score + "\nStudent: " + studentName;
+    </script>
+</body>
+</html>

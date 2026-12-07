@@ -3,13 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CSS Flexbox example</title>
+    <style>
+        body { margin: 2rem; font-family: Arial, sans-serif; }
+        .container {
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 1rem;
+            padding: 1rem;
+            background: #dbeafe;
+        }
+        .item {
+            flex: 1 1 12rem;
+            padding: 1.5rem;
+            text-align: center;
+            background: white;
+            border: 1px solid #93c5fd;
+        }
+    </style>
 </head>
 <body>
-    <div>
-        <div>
-        </div>
-    </div>
-    
+    <main>
+        <h1>CSS Flexbox</h1>
+        <p>Flexbox arranges items along a row or column and can wrap them when space is limited.</p>
+        <section class="container" aria-label="Flex items">
+            <div class="item">Item 1</div>
+            <div class="item">Item 2</div>
+            <div class="item">Item 3</div>
+        </section>
+    </main>
 </body>
 </html>

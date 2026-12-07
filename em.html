@@ -3,9 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CSS em units</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; color: #1f2937; }
+        .parent { font-size: 20px; padding: 1rem; background: #e0f2fe; }
+        .child { font-size: 1.5em; padding: 0.5em; background: #bae6fd; }
+    </style>
 </head>
 <body>
-    
+    <main>
+        <h1>CSS em units</h1>
+        <p>An <code>em</code> value is relative to the font size of its parent.</p>
+        <div class="parent">
+            Parent font size: 20px.
+            <p class="child">This text is 1.5em (30px). Its 0.5em padding is based on its own 30px font size.</p>
+        </div>
+    </main>
 </body>
 </html>

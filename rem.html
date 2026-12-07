@@ -3,9 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CSS rem units</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; font-size: 1rem; }
+        h1 { font-size: 2rem; }
+        .card { max-width: 32rem; padding: 1.5rem; border-radius: 0.5rem; background: #dcfce7; }
+        .card p { font-size: 1.125rem; }
+    </style>
 </head>
 <body>
-    
+    <main>
+        <h1>CSS rem units</h1>
+        <section class="card">
+            <p>A <code>rem</code> value is relative to the root element's font size.</p>
+            <p>These sizes follow the browser's root font size, which is usually 16px by default.</p>
+        </section>
+    </main>
 </body>
 </html>
