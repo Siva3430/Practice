@@ -1,0 +1,27 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Box Model Demo</title> 
+    <style> 
+        .a, .b { 
+            width: 300px; 
+            padding: 20px; 
+            border: 5px solid black; 
+            margin: 10px; 
+            background-color: lightblue; 
+        } 
+        .b { box-sizing: border-box; background-color: lightgreen; } 
+        .m1 { margin-bottom: 30px; background-color: yellow; } 
+        .m2 { margin-top: 20px; background-color: orange; } 
+    </style> 
+</head> 
+<body> 
+    <div class="a">content-box : 300 + 40 + 10 = 350px wide</div> 
+    <div class="b">border-box : exactly 300px wide</div> 
+  
+    <div class="m1">Section 1 (margin-bottom 30px)</div> 
+    <div class="m2">Section 2 (margin-top 20px)</div> 
+</body> 
+</html>

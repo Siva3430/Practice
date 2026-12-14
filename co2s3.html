@@ -1,0 +1,46 @@
+<div class="board"> 
+<div class="notice">Notice</div> 
+<div>Beds</div> 
+<div>Staff</div> 
+<div>Doctors</div> 
+<div>Labs</div> 
+<div>Pharmacy</div> 
+<div class="chart">Chart</div> 
+<div>Alerts</div> 
+<div>Billing</div> 
+<div>Reports</div> 
+</div> 
+.board { 
+display: grid; 
+grid-template-columns: repeat(4, 100px); 
+grid-template-rows: repeat(3, 80px); 
+gap: 10px; 
+transition: gap 0.3s ease; 
+width: 600px; 
+height: 360px; 
+justify-items: center;
+      /* each item centred in its cell, horizontally */ 
+align-items: center;  
+      /* each item centred in its cell, vertically */ 
+justify-content: center;    /* whole grid centred in the board, horizontally */ 
+    align-content: space-between; /* rows spread over the board height */ 
+} 
+  
+.notice { grid-column: 1 / span 2; }   /* starts at column line 1, spans 2 columns */ 
+.chart  { grid-column: 4; grid-row: 2 / 4; }  /* column 4, from row line 2 to row line 4 */ 
+  
+/* Screen narrower than 600px: 2 columns, wide tiles take a full row */ 
+@media (max-width: 600px) { 
+    .board { 
+        grid-template-columns: repeat(2, 100px); 
+        grid-template-rows: none; 
+        grid-auto-rows: 80px; 
+        width: auto; 
+        height: auto; 
+        gap: 6px; 
+        align-content: start; 
+    } 
+    .notice { grid-column: 1 / span 2; } 
+    .chart  { grid-column: 1 / span 2; grid-row: auto; } 
+} 
+ 

@@ -1,0 +1,25 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Types of CSS</title> 
+<link rel="stylesheet" href="hotel.css">   <!-- 3. External CSS --> 
+<style> 
+/* 2. Internal CSS */ 
+p { color: blue; } 
+.price { color: green; } 
+#offer { color: purple; } 
+</style> 
+</head> 
+<body> 
+<!-- 1. Inline CSS --> 
+<h2 style="color: red;">Hotel Sunrise</h2> 
+<p class="price" id="offer">Which colour will this text have?</p> 
+<p>This paragraph is blue (internal CSS).</p> 
+<div style="color: orange;"> 
+<p>Inherits? No - the p rule above sets its own colour.</p> 
+<span>This span inherits orange from its parent.</span> 
+</div> 
+</body> 
+</html>

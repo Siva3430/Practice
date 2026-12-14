@@ -1,0 +1,76 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Gym Registration</title> 
+<style> 
+body { font-family: Arial; } 
+input { padding: 6px; width: 220px; } 
+small { color: red; display: block; height: 16px; } 
+.invalid { border: 2px solid red; } 
+.valid { border: 2px solid green; } 
+</style> 
+</head> 
+<body> 
+<h2>Gym Membership Registration</h2> 
+    <form action="success.html" method="get" onsubmit="return validateForm()" novalidate> 
+  
+        Name:<br> 
+        <input type="text" id="name"><small id="name-err"></small> 
+  
+        Email:<br> 
+        <input type="text" id="email"><small id="email-err"></small> 
+  
+        Mobile:<br> 
+        <input type="text" id="mobile"><small id="mobile-err"></small> 
+  
+        Password:<br> 
+        <input type="password" id="password"><small id="password-err"></small> 
+  
+        Confirm Password:<br> 
+        <input type="password" id="confirm"><small id="confirm-err"></small> 
+  
+        <input type="submit" value="Join Now"> 
+    </form> 
+  
+    <script> 
+        function check(id, ok, message) { 
+            var input = document.getElementById(id); 
+            var err = document.getElementById(id + "-err"); 
+            if (ok) { 
+                err.innerHTML = ""; 
+                input.classList.remove("invalid"); 
+                input.classList.add("valid"); 
+            } else { 
+                err.innerHTML = message; 
+                input.classList.remove("valid"); 
+                input.classList.add("invalid"); 
+            } 
+            return ok; 
+        } 
+  
+        function validateForm() { 
+            var name = document.getElementById("name").value; 
+            var email = document.getElementById("email").value; 
+            var mobile = document.getElementById("mobile").value; 
+            var pw = document.getElementById("password").value; 
+            var cf = document.getElementById("confirm").value; 
+  
+            var a = check("name", name.trim().length >= 3, "Name must have at least 3 letters"); 
+            var b = check("email", /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email), "Enter a valid 
+email"); 
+            var c = check("mobile", /^[6-9][0-9]{9}$/.test(mobile), "Mobile must be 10 digits"); 
+            var d = check("password", /^(?=.*[0-9])(?=.*[A-Z]).{8,}$/.test(pw), "Min 8 chars, 1 
+digit, 1 capital"); 
+            var e = check("confirm", pw === cf && cf !== "", "Passwords do not match"); 
+  
+            if (a && b && c && d && e) { 
+                alert("Registration Successful!"); 
+                return true; 
+            } 
+return false; 
+}
+</script> 
+</body> 
+</html>

@@ -11,3 +11,4 @@ console.log("Student:", studentName);
 console.log("Age:", age);
 console.log("Marks:", marks);
 console.log("College:", college);
+console.log(subjec);

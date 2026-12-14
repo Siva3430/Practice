@@ -1,0 +1,40 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Cart Array Methods</title> 
+</head> 
+<body> 
+<h2>Shopping Cart</h2> 
+    <h3>Item Names</h3><p id="names"></p> 
+    <h3>Accessories</h3><div id="acc"></div> 
+    <h3>Total with 18% GST</h3><p id="total"></p> 
+  
+    <script> 
+        const cart = [ 
+            { name: "Mouse",    price: 500,  qty: 2, category: "accessory" }, 
+            { name: "Keyboard", price: 1200, qty: 1, category: "accessory" }, 
+            { name: "Monitor",  price: 9000, qty: 1, category: "display" } 
+        ]; 
+  
+        // map() 
+        let names = cart.map(item => item.name); 
+        document.getElementById("names").innerHTML = names.join(", "); 
+  
+        // filter() 
+        let accessories = cart.filter(item => item.category == "accessory"); 
+        let output = ""; 
+        accessories.forEach(item => { 
+            output += item.name + " - " + item.price + " x " + item.qty + "<br>"; 
+        }); 
+        document.getElementById("acc").innerHTML = output; 
+  
+        // reduce() 
+        let subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0); 
+        let total = subtotal * 1.18; 
+        document.getElementById("total").innerHTML = 
+            "Subtotal: " + subtotal + " | Total: " + total; 
+    </script> 
+</body> 
+</html>
