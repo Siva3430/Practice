@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Examination Registration</title>
+</head>
+<body>
+
+    <h2>Examination Registration</h2>
+
+    <form id="examForm">
+
+        <label>Name:</label>
+        <input type="text" id="name" required>
+        <br><br>
+
+        <label>Roll Number:</label>
+        <input type="text" id="roll" required>
+        <br><br>
+
+        <label>Examination:</label>
+
+        <select id="exam" required>
+            <option value="">Select Examination</option>
+            <option value="Data Structures">
+                Data Structures
+            </option>
+            <option value="Database Management">
+                Database Management
+            </option>
+            <option value="Operating Systems">
+                Operating Systems
+            </option>
+            <option value="Computer Networks">
+                Computer Networks
+            </option>
+            <option value="Web Technologies">
+                Web Technologies
+            </option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+
+        document.getElementById("examForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Get input values
+            let name = document.getElementById("name").value.trim();
+
+            let roll = document.getElementById("roll").value.trim();
+
+            let exam = document.getElementById("exam").value;
+
+            // Validate inputs
+            if (name === "" || roll === "" || exam === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            // Display registration details
+            document.getElementById("result").innerHTML =
+
+                "<h3>Registration Successful!</h3>" +
+                "<h3>Registration Details</h3>" +
+                "<p>Name: " + name + "</p>" +
+                "<p>Roll Number: " + roll + "</p>" +
+                "<p>Examination: " + exam + "</p>";
+
+        });
+
+    </script>
+
+</body>
+</html>

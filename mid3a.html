@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Examination Details</title>
+</head>
+<body>
+
+    <h2>Examination Details</h2>
+    <pre id="output"></pre>
+
+    <script>
+        const examinations = [
+            {
+                examId: "EX101",
+                examName: "Data Structures",
+                semester: 3,
+                department: "CSE",
+                examDate: "2026-12-15"
+            },
+            {
+                examId: "EX102",
+                examName: "Database Management",
+                semester: 3,
+                department: "CSE",
+                examDate: "2026-12-17"
+            },
+            {
+                examId: "EX103",
+                examName: "Operating Systems",
+                semester: 4,
+                department: "CSE",
+                examDate: "2026-12-20"
+            },
+            {
+                examId: "EX104",
+                examName: "Computer Networks",
+                semester: 4,
+                department: "CSE",
+                examDate: "2026-12-22"
+            },
+            {
+                examId: "EX105",
+                examName: "Web Technologies",
+                semester: 5,
+                department: "CSE",
+                examDate: "2026-12-25"
+            }
+        ];
+
+        const selectedSemester = 3;
+
+        const filteredExams = examinations.filter(
+            exam => exam.semester === selectedSemester
+        );
+
+        const examNames = filteredExams.map(
+            exam => exam.examName
+        );
+
+        const totalExams = filteredExams.reduce(
+            (count, exam) => count + 1, 0
+        );
+
+        let result = "Selected Semester: " + selectedSemester + "\n";
+        result += "Examination Names:\n";
+
+        examNames.forEach(name => {
+            result += name + "\n";
+        });
+
+        result += "Total Examinations: " + totalExams;
+
+        document.getElementById("output").textContent = result;
+    </script>
+
+</body>
+</html>
